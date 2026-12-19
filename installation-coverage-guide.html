@@ -89,7 +89,7 @@ h1{font-weight:800;font-size:clamp(2.1rem,3.6vw,3.35rem);line-height:1.25;color:
 html.embed body{background:var(--cream)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<script>if(window.parent!==window)document.documentElement.classList.add("embed")</script>
+<script>if(window.parent!==window&&/coffeeworld2021\.com/.test(document.referrer))document.documentElement.classList.add("embed")</script>
 </head>
 <body>
 <style>
@@ -276,8 +276,7 @@ if(!start){try{const s=localStorage.getItem("cw-inst-city");start=s&&byCity.get(
 render(start||byCity.get("الرياض")||cities[0]);
 
 /* when shown inside the store page: tell the parent our height */
-if(window.parent!==window){
-  document.documentElement.classList.add("embed");
+if(document.documentElement.classList.contains("embed")){
   const h1=document.querySelector("h1");if(h1)h1.textContent="اختر مدينتك وتواصل مع الفني";
   const legal=document.querySelector(".legal");
   const post=()=>{let h=legal.getBoundingClientRect().bottom;if(picker.classList.contains("open"))h=Math.max(h,panel.getBoundingClientRect().bottom+24);try{parent.postMessage({cwH:Math.ceil(h+scrollY)},"*")}catch(e){}};
