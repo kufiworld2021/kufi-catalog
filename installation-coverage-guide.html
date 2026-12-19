@@ -187,6 +187,7 @@ render(start||byCity.get("الرياض")||cities[0]);
 /* when shown inside the store page: tell the parent our height */
 if(window.parent!==window){
   document.documentElement.classList.add("embed");
+  const h1=document.querySelector("h1");if(h1)h1.textContent="اختر مدينتك وتواصل مع الفني مباشرة";
   const legal=document.querySelector(".legal");
   const post=()=>{let h=legal.getBoundingClientRect().bottom;if(picker.classList.contains("open"))h=Math.max(h,panel.getBoundingClientRect().bottom+24);try{parent.postMessage({cwH:Math.ceil(h+scrollY)},"*")}catch(e){}};
   try{const ro=new ResizeObserver(post);ro.observe(document.body);ro.observe(cards)}catch(e){}
