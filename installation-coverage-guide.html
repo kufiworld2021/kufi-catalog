@@ -135,7 +135,9 @@ html.embed #cwbar{display:none}
 #cwbar .dd .ico{width:32px;height:32px;border-radius:50%;background:#53230E;color:#F6E7D2;display:grid;place-items:center;flex:none;margin-left:12px}
 #cwbar .dd .ico svg{width:19px;height:19px}
 #cwbar .gd{position:absolute;top:50px;right:0;width:235px;padding:6px;background:#FFFAF2;border:1px solid #E6CFB4;border-radius:14px;box-shadow:0 8px 22px rgba(53,23,9,.14);display:none}
-#cwbar li.open>.gd{display:block;animation:cwpop .16s ease}
+#cwbar li:hover>.gd,#cwbar li.open>.gd{display:block;animation:cwpop .16s ease}
+#cwbar .gd::before{content:"";position:absolute;inset:-14px 0 auto;height:14px}
+#cwbar li:hover>.t{background:#7A3A1B}
 #cwbar .gd section+section{border-top:1px solid #E6CFB4;margin-top:4px;padding-top:4px}
 #cwbar .gd .gl{padding:5px 10px;font-size:12px;font-weight:700;color:#79543C}
 #cwbar .gd a{display:block;padding:8px 10px;border-radius:6px;font-size:14px;font-weight:700;color:#53230E;text-decoration:none}
