@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
 <title>فني تركيب في مدينتك | عالم الكوفي</title>
-<meta name="claude:search" content="صفحة عالم الكوفي للعثور على فني تركيب أركان القهوة حسب المدينة. يختار العميل مدينته من قائمة فيها بحث، وتظهر بطاقة الفني مع زر اتصال وزر نسخ الرقم. تصميم بخلفية بيج بنقش الشعار وخط Alexandria، وتعرف أيضاً بدليل تغطية خدمة التركيب.">
+<meta name="claude:search" content="صفحة عالم الكوفي للعثور على فني تركيب أركان القهوة حسب المدينة. يختار العميل مدينته من قائمة فيها بحث، وتظهر بطاقة الفني مع زر اتصال وزر نسخ الرقم. تصميم بخلفية بيج بنقش الشعار وخط Alexandria، وتعرف أيضا بدليل تغطية خدمة التركيب.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap">
@@ -74,6 +74,7 @@ h1{font-weight:800;font-size:clamp(2.1rem,3.6vw,3.35rem);line-height:1.25;color:
 .b.copy{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--brown)}
 .b.copy:hover{background:var(--cream)}
 .fee{border-top:1px solid var(--line);padding-top:18px;text-align:center;font-size:1.05rem;font-weight:500;color:var(--ink)}
+.card.na .acts{grid-template-columns:1fr}
 .card.na .ic{position:relative;background:#F1E6DA;color:#A8907C}
 .card.na .nax{position:absolute;bottom:2px;left:2px;width:30px;height:30px;border-radius:50%;background:#C0392B;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px var(--white)}
 .card.na .nax svg{width:14px;height:14px}
@@ -262,12 +263,11 @@ function render(c){
   cur=c;lbl.textContent=c.city;
   if(!c.inst.length){cards.innerHTML=`
   <article class="card na">
-    <div class="top"><span class="ic" aria-hidden="true">${I.wrench}<i class="nax">${I.x}</i></span><div class="who"><span class="tag">غير متوفر حالياً</span><b>${esc(c.city)}</b><span>ما عندنا فني تركيب في مدينتك حالياً</span></div></div>
+    <div class="top"><span class="ic" aria-hidden="true">${I.wrench}<i class="nax">${I.x}</i></span><div class="who"><span class="tag">غير متوفر حاليا</span><b>${esc(c.city)}</b><span>ما عندنا فني تركيب في مدينتك حاليا</span></div></div>
     <div class="acts">
       <a class="b call" href="https://wa.me/966555828377?text=${encodeURIComponent("السلام عليكم، أبي فني تركيب في "+c.city)}" target="_blank" rel="noopener">${I.wa}تواصل معنا</a>
-      <a class="b copy" href="https://kufiworld2021.github.io/kufi-catalog/" target="_blank" rel="noopener">${I.cat}ركّبه بنفسك</a>
     </div>
-    <p class="fee">نضيف فنيين جدد باستمرار، كلّمنا ونساعدك تلقى فني</p>
+    <p class="fee">نضيف فنيين جدد باستمرار، كلمنا ونساعدك تلقى فني</p>
   </article>`;
     try{history.replaceState(null,"","#"+encodeURIComponent(c.city))}catch(e){}
     try{localStorage.setItem("cw-inst-city",c.city)}catch(e){}

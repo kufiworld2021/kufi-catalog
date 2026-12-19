@@ -235,7 +235,7 @@ html.embed #cwbar{display:none}
 <main class="wrap">
   <p class="count" id="count" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
-  <p class="legal">© 2026 عالم الكوفي — جميع الصور ملك لعالم الكوفي ومن بيوت عملائنا، ويُمنع نسخها أو إعادة نشرها دون إذن كتابي.</p>
+  <p class="legal">© 2026 عالم الكوفي — جميع الصور ملك لعالم الكوفي ومن بيوت عملائنا، ويمنع نسخها أو إعادة نشرها دون إذن كتابي.</p>
 </main>
 
 <div class="show" id="show" role="dialog" aria-modal="true" aria-label="صور الركن">
@@ -281,8 +281,8 @@ function render(){
   const n=list.reduce((s,p)=>s+nph(p),0);
   $("count").textContent=list.length?`${list.length} ركن · ${n} صورة حقيقية من بيوت عملائنا`:"";
   $("grid").innerHTML=list.map(p=>{const k=nph(p);return `<a class="card${k?"":" soon"}" href="#${esc(p.sku)}" data-sku="${esc(p.sku)}" aria-label="${k?"صور ":""}${esc(p.name)}">
-    <div class="ph"><img src="${p.official||((PHOTOS[p.sku]||[])[0]||"")}" alt="${esc(p.name)}" loading="lazy" draggable="false"${k?` onerror="this.onerror=null;this.src=PHOTOS['${esc(p.sku)}'][0];this.style.objectFit='cover'"`:""}>${k?`<span class="gal">${GAL}${k}</span>`:`<span class="gal soonb">قريباً</span>`}</div>
-    <b>${esc(p.name)}</b><small><bdi>${esc(p.code)}</bdi> · <bdi>${esc(p.size)}</bdi></small></a>`}).join("")||`<p class="empty">ما لقينا ركن بهالرقم، جرّب رقم ثاني</p>`;
+    <div class="ph"><img src="${p.official||((PHOTOS[p.sku]||[])[0]||"")}" alt="${esc(p.name)}" loading="lazy" draggable="false"${k?` onerror="this.onerror=null;this.src=PHOTOS['${esc(p.sku)}'][0];this.style.objectFit='cover'"`:""}>${k?`<span class="gal">${GAL}${k}</span>`:`<span class="gal soonb">قريبا</span>`}</div>
+    <b>${esc(p.name)}</b><small><bdi>${esc(p.code)}</bdi> · <bdi>${esc(p.size)}</bdi></small></a>`}).join("")||`<p class="empty">ما لقينا ركن بهالرقم، جرب رقم ثاني</p>`;
 }
 $("q").oninput=render;
 $("filters").onclick=e=>{const b=e.target.closest("button[data-g]");if(!b)return;g=b.dataset.g;$("filters").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));skuChips();render();};
