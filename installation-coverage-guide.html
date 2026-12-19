@@ -86,6 +86,7 @@ h1{font-weight:800;font-size:clamp(2.1rem,3.6vw,3.35rem);line-height:1.25;color:
   .legal{padding:4px 18px 28px}
 }
 @media (min-width:1000px) and (max-width:1200px){.hero .in{grid-template-columns:1fr 1fr;gap:32px;padding:40px 32px}.card{padding:26px 28px}}
+html.embed body{background:var(--cream)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -182,6 +183,16 @@ function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(!h)ret
 let start=fromHash();
 if(!start){try{const s=localStorage.getItem("cw-inst-city");start=s&&byCity.get(s)}catch(e){}}
 render(start||byCity.get("الرياض")||cities[0]);
+
+/* when shown inside the store page: tell the parent our height */
+if(window.parent!==window){
+  document.documentElement.classList.add("embed");
+  const legal=document.querySelector(".legal");
+  const post=()=>{let h=legal.getBoundingClientRect().bottom;if(picker.classList.contains("open"))h=Math.max(h,panel.getBoundingClientRect().bottom+24);try{parent.postMessage({cwH:Math.ceil(h+scrollY)},"*")}catch(e){}};
+  try{const ro=new ResizeObserver(post);ro.observe(document.body);ro.observe(cards)}catch(e){}
+  addEventListener("load",post);setTimeout(post,300);
+  new MutationObserver(post).observe(picker,{attributes:true,attributeFilter:["class"]});
+}
 addEventListener("hashchange",()=>{const c=fromHash();c&&c!==cur&&render(c)});
 })();
 </script>
